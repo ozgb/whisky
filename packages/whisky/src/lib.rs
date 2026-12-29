@@ -17,6 +17,18 @@
 //! whisky = "^<the-latest-version>"
 //! ```
 //!
+//! ### Features
+//!
+//! All features are enabled by default. With `default-features = false`, the crate still provides
+//! `csl`, `TxParser`, the Plutus data types and utilities such as `build_tx_builder`.
+//!
+//! | Feature | Enables |
+//! | --- | --- |
+//! | `evaluator` | `TxBuilder`, `WhiskyTx`, blueprints, script evaluation and parameter application |
+//! | `validator` | `validate_tx` |
+//! | `wallet` | `Wallet` and key encryption |
+//! | `provider` | `BlockfrostProvider` and `MaestroProvider` |
+//!
 //! ## Getting Started
 //!
 //! ```rust
@@ -44,18 +56,25 @@
 //!
 //! All user facing APIs are documentation at the [builder interface](builder/struct.TxBuilder.html).
 //!
+#[cfg(feature = "evaluator")]
 pub mod builder;
 pub mod data;
 pub mod parser;
+#[cfg(feature = "evaluator")]
 pub mod services;
+#[cfg(feature = "evaluator")]
 pub mod transaction;
 pub mod utils;
+#[cfg(feature = "evaluator")]
 pub use builder::*;
 pub use parser::*;
+#[cfg(feature = "evaluator")]
 pub use transaction::*;
 pub use utils::*;
 pub use whisky_common::*;
 pub use whisky_csl::*;
 pub use whisky_macros::*;
+#[cfg(feature = "provider")]
 pub use whisky_provider::*;
+#[cfg(feature = "wallet")]
 pub use whisky_wallet::*;
