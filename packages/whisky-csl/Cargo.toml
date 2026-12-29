@@ -10,6 +10,20 @@ authors = ["Wu Tsz Wai <tszwai@deltadefi.io>", "Hinson Wong <hinson.wong@deltade
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+default = ["evaluator", "validator"]
+
+# Plutus script evaluation and parameter application
+evaluator = [
+    "whisky-common/evaluator",
+    "dep:uplc",
+    "dep:pallas-primitives",
+    "dep:pallas-traverse",
+]
+
+# `validate_tx`
+validator = ["dep:cquisitor-lib"]
+
 [dependencies]
 getrandom = { version = "0.2", features = ["js"] }
 cardano-serialization-lib = "15.0.3"
@@ -19,32 +33,32 @@ serde_json = "1.0"
 cryptoxide = "0.4.4"
 serde-wasm-bindgen = "0.6.5"
 schemars = "0.8.8"
-whisky-common = { version = "1.0.16", path = "../whisky-common" }
+whisky-common = { version = "1.0.16", path = "../whisky-common", default-features = false }
 
 # non-wasm
 [target.'cfg(not(all(target_arch = "wasm32", not(target_os = "emscripten"))))'.dependencies]
-uplc = "1.1.9"
+uplc = { version = "1.1.9", optional = true }
 wasm-bindgen = { version = "0.2.103", features = ["serde-serialize"] }
 rand_os = "0.1"
 noop_proc_macro = "0.3.0"
 pallas-codec = { version = "0.33.0", features = ["num-bigint"] }
-pallas-primitives = "0.33.0"
-pallas-traverse = "0.33.0"
-cquisitor-lib = { git = "https://github.com/midnightntwrk/cquisitor-lib", branch = "wasm-bindgen-update" }
+pallas-primitives = { version = "0.33.0", optional = true }
+pallas-traverse = { version = "0.33.0", optional = true }
+cquisitor-lib = { git = "https://github.com/midnightntwrk/cquisitor-lib", branch = "wasm-bindgen-update", optional = true }
 
 
 # wasm
 [target.'cfg(all(target_arch = "wasm32", not(target_os = "emscripten")))'.dependencies]
 serde-wasm-bindgen = "0.4.5"
-uplc = "1.1.9"
+uplc = { version = "1.1.9", optional = true }
 wasm-bindgen = { version = "0.2.103", features = ["serde-serialize"] }
 rand_os = { version = "0.1", features = ["wasm-bindgen"] }
 js-sys = "0.3.69"
 wasm-bindgen-futures = "0.4.40"
 pallas-codec = { version = "0.33.0", features = ["num-bigint"] }
-pallas-primitives = "0.33.0"
-pallas-traverse = "0.33.0"
-cquisitor-lib = { git = "https://github.com/midnightntwrk/cquisitor-lib", branch = "wasm-bindgen-update" }
+pallas-primitives = { version = "0.33.0", optional = true }
+pallas-traverse = { version = "0.33.0", optional = true }
+cquisitor-lib = { git = "https://github.com/midnightntwrk/cquisitor-lib", branch = "wasm-bindgen-update", optional = true }
 
 
 [profile.release]

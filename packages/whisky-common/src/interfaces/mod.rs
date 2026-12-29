@@ -1,3 +1,4 @@
+#[cfg(feature = "evaluator")]
 mod evaluator;
 mod fetcher;
 mod provider;
@@ -7,6 +8,7 @@ mod tx_builder;
 mod tx_parser;
 // pub use provider::*;
 // pub use serializer::*;
+#[cfg(feature = "evaluator")]
 pub use evaluator::*;
 pub use fetcher::*;
 pub use submitter::*;

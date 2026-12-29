@@ -19,6 +19,7 @@ pub fn apply_double_cbor_encoding(script: &str) -> Result<String, WError> {
     }
 }
 
+#[cfg(feature = "evaluator")]
 pub fn apply_params_to_script(
     plutus_script: &str,
     params_to_apply: &[&str],
@@ -46,6 +47,7 @@ pub fn apply_params_to_script(
     Ok(bytes_to_hex(&bytes))
 }
 
+#[cfg(feature = "evaluator")]
 pub fn apply_params_to_plutus_script(
     params: &csl::PlutusList,
     plutus_script: csl::PlutusScript,

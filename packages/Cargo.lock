@@ -4020,7 +4020,6 @@ dependencies = [
  "sha2 0.10.9",
  "tiny-bip39",
  "tokio",
- "uplc",
  "whisky-common",
  "whisky-csl",
  "whisky-provider",
